@@ -1,0 +1,697 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بصيرة - راحة نفسية من القرآن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade&display=swap" rel="stylesheet">
+    <style>
+        /* أساسيات التصميم المهدئ */
+        :root {
+            --primary-green: #2E7D32;
+            --light-green: #C8E6C9;
+            --soft-green: #E8F5E9;
+            --warm-beige: #F5F1E6;
+            --soft-blue: #E3F2FD;
+            --light-purple: #F3E5F5;
+            --text-dark: #2E3A30;
+            --text-light: #5A665C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Amiri', serif;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--soft-green) 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* شريط التنقل المهدئ */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(46, 125, 50, 0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary-green), #4CAF50);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        .logo-text {
+            font-family: 'Scheherazade', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--light-green);
+            color: var(--primary-green);
+            border-color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+        
+        /* صفحات التصميم المهدئ */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* الصفحة الرئيسية - تصميم مريح */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), 
+                        url('https://images.unsplash.com/photo-1518655048521-f130df041f66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(200, 230, 201, 0.3) 70%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Scheherazade', serif;
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(200, 230, 201, 0.5);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--light-green), var(--soft-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary-green);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-green), #4CAF50);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* صفحة الحالات النفسية */
+        .states-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .state-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .state-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--light-green);
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.1);
+        }
+        
+        .state-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .state-title {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* صفحة النتائج */
+        .results-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .state-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-green);
+        }
+        
+        .verse-container {
+            background: linear-gradient(135deg, #ffffff, var(--warm-beige));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border-right: 6px solid var(--primary-green);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .verse-container::before {
+            content: "﴿﴾";
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--light-green);
+            opacity: 0.3;
+            font-family: 'Amiri', serif;
+        }
+        
+        .verse-text {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            text-align: justify;
+            margin-bottom: 20px;
+            line-height: 2.2;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .verse-details {
+            background: rgba(232, 245, 233, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .detail-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--light-green);
+        }
+        
+        .detail-section:last-child {
+            border-bottom: none;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .states-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .verse-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .states-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التنقل -->
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="logo-text">بصيرة</div>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> الرئيسية
+                </button>
+                <button class="nav-btn" onclick="showPage('states')">
+                    <i class="fas fa-heartbeat"></i> حالاتك النفسية
+                </button>
+                <button class="nav-btn" onclick="showPage('results')">
+                    <i class="fas fa-quran"></i> النتائج
+                </button>
+            </div>
+        </nav>
+
+        <!-- الصفحة الرئيسية -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>بصيرة .. نور من القرآن</h1>
+                    <p class="hero-subtitle">
+                        رحلة نحو الطمأنينة النفسية عبر آيات القرآن الكريم. مشروع "بصيرة" يربط بين حالاتك النفسية والآيات القرآنية المناسبة، مع تفسير مختصر وشرح للأثر النفسي الذي تمنحك إياه كل آية.
+                    </p>
+                    <button class="cta-button" onclick="showPage('states')">
+                        <i class="fas fa-seedling"></i> ابدأ رحلة الراحة النفسية
+                    </button>
+                </div>
+            </section>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>رعاية نفسية</h3>
+                    <p>آيات قرآنية مختارة بعناية لكل حالة نفسية، مع شرح التأثير النفسي الإيجابي لها.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>فهم عميق</h3>
+                    <p>تفسير مختصر يساعدك على فهم معاني الآيات وربطها بحياتك اليومية.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>راحة داخلية</h3>
+                    <p>تصميم هادئ وألوان مريحة تساعد على الشعور بالطمأنينة والسلام الداخلي.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الحالات النفسية -->
+        <div id="states" class="page">
+            <div class="states-container">
+                <h2 style="text-align: center; color: var(--primary-green); margin-bottom: 10px;">
+                    <i class="fas fa-heartbeat"></i> كيف تشعر الآن؟
+                </h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 30px; font-size: 1.2rem;">
+                    اختر حالتك النفسية لترى الآيات القرآنية المناسبة لك
+                </p>
+                
+                <div class="states-grid">
+                    <div class="state-card" onclick="selectState('قلق')">
+                        <span class="state-emoji">😰</span>
+                        <h3 class="state-title">قلق</h3>
+                        <p>تشعر بعدم الارتياح وترقب حدوث شيء سلبي</p>
+                    </div>
+                    
+                    <div class="state-card" onclick="selectState('حزن')">
+                        <span class="state-emoji">😢</span>
+                        <h3 class="state-title">حزن</h3>
+                        <p>ألم نفسي بسبب فقدان أو خيبة أمل</p>
+                    </div>
+                    
+                    <div class="state-card" onclick="selectState('خوف')">
+                        <span class="state-emoji">😨</span>
+                        <h3 class="state-title">خوف</h3>
+                        <p>قلق شديد من تهديد محتمل أو خطر</p>
+                    </div>
+                    
+                    <div class="state-card" onclick="selectState('تشتت')">
+                        <span class="state-emoji">😵</span>
+                        <h3 class="state-title">تشتت</h3>
+                        <p>صعوبة في التركيز وترتيب الأفكار</p>
+                    </div>
+                    
+                    <div class="state-card" onclick="selectState('إحباط')">
+                        <span class="state-emoji">😞</span>
+                        <h3 class="state-title">إحباط</h3>
+                        <p>شعور باليأس بعد فشل أو عائق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة النتائج -->
+        <div id="results" class="page">
+            <div class="results-container">
+                <button class="cta-button" onclick="showPage('states')" style="background: var(--text-light); margin-bottom: 30px;">
+                    <i class="fas fa-arrow-right"></i> العودة لاختيار حالة أخرى
+                </button>
+                
+                <div class="state-header">
+                    <h2 id="stateTitle" style="color: var(--primary-green);">حالتك النفسية</h2>
+                    <p id="stateDescription" style="color: var(--text-light); font-size: 1.2rem;">الآيات المناسبة لحالتك</p>
+                </div>
+                
+                <div id="versesList">
+                    <!-- هنا سيتم عرض الآيات -->
+                    <div style="text-align: center; padding: 60px; color: var(--text-light);">
+                        <i class="fas fa-quran fa-3x fa-spin" style="color: var(--light-green); margin-bottom: 20px;"></i>
+                        <p style="font-size: 1.3rem;">جاري تحميل الآيات المناسبة لحالتك...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الآيات مع صور توضيحية
+        const versesData = {
+            "قلق": {
+                description: "قلق وتوتر",
+                verses: [
+                    {
+                        text: "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+                        reference: "الرعد: 28",
+                        explanation: "ذكر الله ومواظبة القلب على الاستغفار والذكر تهدئ النفوس وتزيل الاضطراب.",
+                        psychologicalEffect: "يشعر الإنسان بالأمان الداخلي والثقة بأن الله معه، فيقل توتره وقلقه.",
+                        reflectionQuestion: "ما الذي يقلقك الآن؟ كيف يمكن لذكر الله أن يغير من شعورك تجاه هذا القلق؟"
+                    },
+                    {
+                        text: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا، إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                        reference: "الشرح: 5-6",
+                        explanation: "بعد كل ضيق وصعوبة، يأتي الفرج والسهولة، والآية تكرر للتأكيد.",
+                        psychologicalEffect: "تمنح الأمل والصبر، وتخفف الإحساس باليأس أو الخوف من المستقبل.",
+                        reflectionQuestion: "ما الصعوبة التي تواجهها؟ كيف يمكن أن تنظر لها على أنها مؤقتة وسيأتي بعدها الفرح؟"
+                    },
+                    {
+                        text: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+                        reference: "آل عمران: 139",
+                        explanation: "توجيه للمؤمنين بعدم الاستسلام للحزن أو القلق، لأن الإيمان يرفع من عزتهم وقوتهم.",
+                        psychologicalEffect: "يزرع الثقة بالنفس والشجاعة لمواجهة الصعوبات.",
+                        reflectionQuestion: "كيف يمكن لإيمانك أن يعطيك القوة لمواجهة ما يقلقك؟"
+                    }
+                ]
+            },
+            "حزن": {
+                description: "حزن وألم نفسي",
+                verses: [
+                    {
+                        text: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمْ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+                        reference: "آل عمران: 139",
+                        explanation: "المؤمن قوي بالإيمان ولا يستسلم للحزن.",
+                        psychologicalEffect: "يرفع الروح المعنوية ويخفف الإحساس بالضعف.",
+                        reflectionQuestion: "ما مصدر حزنك؟ كيف يمكن لإيمانك أن يساعدك على تجاوزه؟"
+                    },
+                    {
+                        text: "فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ عَلَى مَا تَصِفُونَ",
+                        reference: "يوسف: 18",
+                        explanation: "الصبر الجميل مع الله يخفف ألم الحزن.",
+                        psychologicalEffect: "يعطي إحساسًا بالتحمل والهدوء الداخلي.",
+                        reflectionQuestion: "كيف يمكنك ممارسة الصبر الجميل في موقفك الحالي؟"
+                    }
+                ]
+            },
+            "خوف": {
+                description: "خوف وتردد",
+                verses: [
+                    {
+                        text: "لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا",
+                        reference: "التوبة: 51",
+                        explanation: "كل شيء مقدر من الله، فلا خوف من المجهول.",
+                        psychologicalEffect: "يقلل التوتر ويزرع الاطمئنان.",
+                        reflectionQuestion: "ما الذي تخاف منه؟ كيف يمكن أن يطمئنك علمك بأن كل شيء بتقدير الله؟"
+                    },
+                    {
+                        text: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+                        reference: "الرعد: 28",
+                        explanation: "الذكر يهدئ القلوب المضطربة.",
+                        psychologicalEffect: "يقلل القلق والخوف ويشعر بالأمان.",
+                        reflectionQuestion: "ما الذكر الذي يمكن أن تداوم عليه لتهدئة خوفك؟"
+                    }
+                ]
+            },
+            "تشتت": {
+                description: "تشتت وعدم تركيز",
+                verses: [
+                    {
+                        text: "فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ",
+                        reference: "الروم: 17",
+                        explanation: "التذكر المستمر لله يركز القلب والعقل.",
+                        psychologicalEffect: "يزيد الانتباه والهدوء الذهني.",
+                        reflectionQuestion: "كيف يمكن لذكر الله أن يساعدك في ترتيب أفكارك وتركيزك؟"
+                    },
+                    {
+                        text: "وَاعْبُدْ رَبَّكَ حَتَّى يَأْتِيَكَ الْيَقِينُ",
+                        reference: "الحجر: 99",
+                        explanation: "التركيز على العبادة والتقوى يهدئ النفس ويقلل التشتت.",
+                        psychologicalEffect: "تنظيم الفكر والشعور بالسكينة الداخلية.",
+                        reflectionQuestion: "ما العبادة التي تساعدك على التركيز وهدوء النفس؟"
+                    }
+                ]
+            },
+            "إحباط": {
+                description: "إحباط ويأس",
+                verses: [
+                    {
+                        text: "إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                        reference: "الشرح: 5-6",
+                        explanation: "بعد الضيق دائمًا يأتي الفرج.",
+                        psychologicalEffect: "يعطي أمل ويحفز على الاستمرار وعدم الاستسلام.",
+                        reflectionQuestion: "ما العائق الذي يحبطك؟ كيف يمكن أن تنظر إليه كمرحلة مؤقتة؟"
+                    },
+                    {
+                        text: "وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا",
+                        reference: "الطلاق: 2",
+                        explanation: "من يتق الله يجد حلًا لكل مشاكله.",
+                        psychologicalEffect: "يخلق شعورًا بالقدرة والطمأنينة أمام الصعاب.",
+                        reflectionQuestion: "كيف يمكن لطاعة الله أن تفتح لك الأمل في الموقف الذي يحبطك؟"
+                    }
+                ]
+            }
+        };
+
+        // وظائف التنقل
+        function showPage(pageId) {
+            // إخفاء كل الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحديث الروابط النشطة
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // تحديد الزر النشط بناءً على الصفحة
+            const activeBtn = document.querySelector(`.nav-btn[onclick="showPage('${pageId}')"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // اختيار حالة نفسية
+        function selectState(state) {
+            // تحديث عنوان الحالة
+            document.getElementById('stateTitle').textContent = `حالة: ${state}`;
+            document.getElementById('stateDescription').textContent = versesData[state].description;
+            
+            // عرض الآيات
+            const container = document.getElementById('versesList');
+            container.innerHTML = '';
+            
+            if (versesData[state]) {
+                versesData[state].verses.forEach((verse, index) => {
+                    const verseHTML = `
+                        <div class="verse-container">
+                            <div class="verse-text">
+                                ﴿${verse.text}﴾
+                            </div>
+                            <div style="text-align: left; color: var(--primary-green); margin-bottom: 15px; font-size: 1.2rem;">
+                                <i class="fas fa-bookmark"></i> ${verse.reference}
+                            </div>
+                            <div class="verse-details">
+                                <div class="detail-section">
+                                    <h4 style="color: var(--primary-green); margin-bottom: 8px;">
+                                        <i class="fas fa-info-circle"></i> التفسير المختصر
+                                    </h4>
+                                    <p>${verse.explanation}</p>
+                                </div>
+                                <div class="detail-section">
+                                    <h4 style="color: var(--primary-green); margin-bottom: 8px;">
+                                        <i class="fas fa-brain"></i> الأثر النفسي
+                                    </h4>
+                                    <p>${verse.psychologicalEffect}</p>
+                                </div>
+                                <div class="detail-section">
+                                    <h4 style="color: var(--primary-green); margin-bottom: 8px;">
+                                        <i class="fas fa-question-circle"></i> سؤال للتأمل
+                                    </h4>
+                                    <p>${verse.reflectionQuestion}</p>
+                                    <textarea placeholder="اكتب تأملاتك هنا..." rows="3" style="width: 100%; padding: 12px; border: 1px solid var(--light-green); border-radius: 10px; margin-top: 10px; font-family: 'Amiri', serif; background: rgba(255,255,255,0.7);"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += verseHTML;
+                });
+            }
+            
+            // الانتقال لصفحة النتائج
+            showPage('results');
+            
+            // تأثير بسيط للتمرير للنهاية
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+<!-- do not change the markup -->
+<a href="#">
+  Checkout
+</a>
+
+<!-- 
+1. make look like a button
+2. change text color red on hover
+
+Cannot change html, only css.
+Look closely at
+-->  
+
+<div></div>
+<div></div>
+<div></div>
